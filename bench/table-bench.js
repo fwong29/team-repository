@@ -42,10 +42,10 @@ window.TABLE = {
     {
       name: 'no name',
       when: s =>
-        s.present > 0.5 && 
-        s.moving >= 0.175 && 
-        s.moving <= 0.30, 
-      hold: 0 
+        s.present > 0.5 &&
+        s.moving >= 0.175 &&
+        s.moving <= 0.30,
+      hold: 0
     },
     {
       name: 'nobody',
