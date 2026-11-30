@@ -16,24 +16,19 @@ let motionTest = null;
 
 // ---- Signals --------------------------------------------------------------
 
-// The numbers here match bench.ino's halved lines:
-// 0.875 on near is the 20 cm line.
-// present turns on inside 75 cm.
-// PIR boundaries are 0.175 and 0.30, with NO NAME between them.
+// What each signal is, in the laptop view. The board does its own naming in
+// bench/bench.ino; these are the numbers bench.html reads the same line with.
+//
+// Two of them do not agree with the board at the moment, and this file is not
+// the place to decide which is right, so they are written down as they are:
+//   near     0.875 is the sketch's 20 cm line. Agrees.
+//   present  turns on inside 75 cm here; RANGE_LINE in bench.ino is 150 cm.
+//   moving   crosses 0.60 and lets go at 0.35, the same as MOVE_LINE and
+//            MOVE_GAP on the board.
 
-const SIGNALS = {
-// The numbers here match bench.ino's lines, so the laptop names you the same
-// way the board does: 0.875 on `near` is the sketch's 20 cm line, `present`
-// turns over at its 150 cm line, and `moving` crosses 0.60 after the same
-// smoothing the sketch uses on the PIR.
 const SIGNALS = {
   // Near: 1 at the sensor, 0 at 160 cm. 0.875 is 20 cm.
   near: r => (r.cm === undefined ? 0 : clamp((160 - r.cm) / 160)),
-
-  // Near: 1 at the sensor, 0 at 160 cm.
-  // 0.875 corresponds to 20 cm.
-  near: r =>
-    (r.cm === undefined ? 0 : clamp((160 - r.cm) / 160)),
 
   // Present: someone within 75 cm.
   present: r =>
