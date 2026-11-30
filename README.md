@@ -106,8 +106,10 @@ times in ten seconds. It moves the number on the screen zero times, and the
 speed still reads `closer 40 cm/s` when someone really walks in. Both are
 checked in `bench/test/run.sh`.
 
-The same four names and the same numbers are in `bench/table-bench.js` for the
-laptop view. Change a number in one and you have to change it in the other.
+The same four names are in `bench/table-bench.js` for the laptop view. The
+numbers are supposed to match and three of the four do; `present` does not,
+and that is the first thing in **Known, and we will fix it** below. Change a
+number in one and you have to change it in the other.
 
 ## The sensors and the wiring
 
@@ -197,6 +199,31 @@ cm 14.2 motion 1 speed 12.4 held 2.3 name HOVERER
 
 It keeps none of this. Nothing is written down, nothing is counted, and
 unplugging it forgets everything.
+
+## Known, and we will fix it
+
+Three things are wrong or missing as of 30 November. None of them stops the
+piece naming people on its own power, which is why it is still shipped, and
+all three are written here rather than left for someone to find.
+
+1. **The board and the laptop do not name the same room.** `present` turns on
+   inside 75 cm in `bench/sense-serial.js`, and `RANGE_LINE` in
+   `bench/bench.ino` is 150 cm. So a person at 1 m is `waiting` on the board
+   and `nobody` in the browser, from the same reading, at the same moment.
+   The board is the piece, so the board is probably right, but that is
+   Ethan's line and his call. **Fix: pick one number and put it in both
+   files.**
+
+2. **A halving that only happened in a comment.** A comment says the PIR
+   boundaries are 0.175 and 0.30. Nothing uses those numbers: `bench.ino` has
+   `MOVE_LINE 0.60` and `MOVE_GAP 0.25`, and `table-bench.js` checks 0.6 and
+   0.35. **Fix: land it in those two files or drop the claim.** A threshold
+   written in a comment is not a threshold.
+
+3. **There is no photo of the finished piece.** `img/finished-piece.jpg` does
+   not exist. The two build photos in this README are from before the PIR
+   went on and before the sketch was flashed, which is why the screen is dark
+   in both. **Fix: one photo of it running on wall power, showing a reading.**
 
 ## Break log
 
