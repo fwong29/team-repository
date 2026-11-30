@@ -38,9 +38,9 @@ window.TABLE = {
   signals: ['near', 'present', 'moving', 'still'],
 
   states: [
-    { name: 'hoverer',  when: s => s.near > 0.875,                       hold: 0.6 },
-    { name: 'passerby', when: s => s.present > 0.5 && s.moving > 0.6,    hold: 1.0 },
-    { name: 'waiting',  when: s => s.present > 0.5 && s.moving < 0.35,   hold: 1.5 },
-    { name: 'nobody',   when: s => s.present < 0.2,                      hold: 2.0 },
+    { name: 'hoverer',  when: s => s.near > 0.875,                       hold: 0.6 }, 
+    { name: 'passerby', when: s => s.present > 0.5 && s.moving > 0.6,    hold: 1.0 }, 
+    { name: 'waiting',  when: s => s.present > 0.5 && s.moving < 0.35,   hold: 1.5 }, 
+    { name: 'nobody',   when: s => s.present < 0.2,                      hold: 2.0 }, 
   ],
 };
