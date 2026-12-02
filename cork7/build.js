@@ -17,11 +17,21 @@ const parts = ORDER.map((f) => {
 });
 
 const tpl = fs.readFileSync(path.join(SRC, 'index.template.html'), 'utf8');
-if (!tpl.includes('/*__GAME_SOURCE__*/')) throw new Error('template marker missing');
-const html = tpl.replace('/*__GAME_SOURCE__*/', () => parts.join('\n'));
+for (const marker of ['/*__GAME_SOURCE__*/', '/*__THREE_LIB__*/']) {
+  if (!tpl.includes(marker)) throw new Error('template marker missing: ' + marker);
+}
+// Three.js is inlined rather than pulled from a CDN: the page then has no
+// runtime network dependency and works offline, behind a proxy, or from file://
+const three = fs.readFileSync(path.join(__dirname, 'vendor', 'three.min.js'), 'utf8');
+const html = tpl
+  .replace('/*__THREE_LIB__*/', () => three)
+  .replace('/*__GAME_SOURCE__*/', () => parts.join('\n'));
 
+// dist/index.html is what gets published as an artifact;
+// cork7/index.html is what GitHub Pages serves at /cork7/
 const outDir = path.join(__dirname, 'dist');
 fs.mkdirSync(outDir, { recursive: true });
-const out = path.join(outDir, 'index.html');
-fs.writeFileSync(out, html);
-console.log(`built ${out}  ${(html.length / 1024).toFixed(0)} KB  (${ORDER.length} modules)`);
+const targets = [path.join(outDir, 'index.html'), path.join(__dirname, 'index.html')];
+targets.forEach((t) => fs.writeFileSync(t, html));
+console.log(`built ${(html.length / 1024).toFixed(0)} KB (${ORDER.length} modules) ->`);
+targets.forEach((t) => console.log('  ' + t));

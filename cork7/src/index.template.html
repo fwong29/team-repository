@@ -298,18 +298,15 @@ body.touch #touch{display:block}
   </div>
 </div>
 
-<script type="module">
-let THREE;
-try {
-  THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js");
-} catch (err) {
+<script>/*__THREE_LIB__*/</script>
+<script>
+if (!window.THREE) {
   document.getElementById('menu').innerHTML =
     '<div class="sheet-inner" style="max-width:520px"><h1>No snow</h1>' +
-    '<p class="lede">The 3D library could not be loaded, so the mountain cannot be drawn. ' +
-    'Check your connection and reload.</p></div>';
-  throw err;
-}
-window.THREE = THREE;
+    '<p class="lede">The 3D engine failed to start, so the mountain cannot be drawn. ' +
+    'Please reload the page.</p></div>';
+} else {
 /*__GAME_SOURCE__*/
 C7.boot();
+}
 </script>
